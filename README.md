@@ -1,3 +1,5 @@
+
+
 # DistributedTest
  Some benchmark of distributed training
 
@@ -31,7 +33,7 @@ Note: 可profile
     
     
     #Used for ddp 
-    srun -N 4 --ntasks-per-node=1 --gres=gpu:1 -p gpu python -u DDP.py
+    srun -N 4 --ntasks-per-node=1 --gres=gpu:1 -p gpu python -u ./src/DDP.py
 
  
  在对应的python文件中，需要通过os库来获取对应的slurm环境变量，来设置setup函数中所需要的对应的rank。
@@ -189,4 +191,3 @@ batch_size : 64
 ## Note
 1. DDP 在单节点4块卡上可能存在通信的问题，在两个环境上测过均有这一现象
 2. 可以看出DeepSpeed很依赖节点间的通信速率，因此节点数量多的时候，吞吐率反而下降了。可以尝试换个实验环境测一下
- 
